@@ -1,52 +1,178 @@
-{"updated":"27.12.2026",
-"dates":{"Lidl": "28.12–03.01", "Kaufland": "28.12–03.01", "Billa": "23.12–31.12"},
-"items":[
-["Бира Perlenbacher 0,33 л", "Алкохол", "Lidl", 0.51, 0.29, ""],
-["Пенливо вино Спуманте Allini 0,75 л", "Алкохол", "Lidl", 2.55, 0.99, ""],
-["Бял хляб 400 г", "Храни", "Lidl", 0.69, 0.34, ""],
-["Мандарини 1 кг", "Храни", "Lidl", 1.44, 0.79, ""],
-["Ягоди 250 г", "Храни", "Lidl", 3.79, 2.89, ""],
-["Домати Рома 1 кг", "Храни", "Lidl", 2.99, 2.39, ""],
-["Суджук 500 г (Lidl Plus)", "Храни", "Lidl", 6.8, 4.99, "https://broshuri.net/uploads/products/226/749-rdkclz.webp"],
-["Пилешки шницели 300 г (Lidl Plus)", "Храни", "Lidl", 2.76, 1.99, "https://broshuri.net/uploads/products/226/753-5qcd1t.webp"],
-["Готварска сметана 200 мл", "Храни", "Lidl", 1.02, 0.75, ""],
-["Прошуто ди Парма 90 г", "Храни", "Lidl", 4.6, 3.45, ""],
-["Бира Шуменско 0,5 л", "Алкохол", "Kaufland", 0.85, 0.5, ""],
-["Бира Ариана 0,5 л кен", "Алкохол", "Kaufland", 0.87, 0.5, ""],
-["Бира Пиринско 2 л", "Алкохол", "Kaufland", 1.6, 1.15, ""],
-["Уиски Johnnie Walker 1 л", "Алкохол", "Kaufland", 17.99, 13.99, ""],
-["Водка Finlandia 1 л", "Алкохол", "Kaufland", 17.23, 12.79, ""],
-["Водка Flirt 1 л", "Алкохол", "Kaufland", 8.81, 6.49, ""],
-["Ямболска гроздова 0,7 л", "Алкохол", "Kaufland", 7.32, 4.99, ""],
-["Ракия Исперих 3 х 0,5 л", "Алкохол", "Kaufland", 25.49, 16.99, ""],
-["Вино Cheval de Katarzyna 0,75 л", "Алкохол", "Kaufland", 7.28, 5.19, ""],
-["Свински врат без кост 1 кг", "Храни", "Kaufland", 8.18, 3.95, ""],
-["Филе Елена 1 кг", "Храни", "Kaufland", 24.25, 11.99, ""],
-["Киви Голд 500 г", "Храни", "Kaufland", 2.39, 0.99, "https://broshuri.net/uploads/products/227/793-nbtwzr.webp"],
-["Лимони 1 кг", "Храни", "Kaufland", 1.99, 0.99, "https://broshuri.net/uploads/products/227/791-imiz8u.webp"],
-["Мандарини в мрежа 2 кг", "Храни", "Kaufland", 3.39, 1.49, ""],
-["Кайма 1 кг", "Храни", "Kaufland", 4.59, 3.54, ""],
-["Кашкавал K-Classic 750 г", "Храни", "Kaufland", 7.66, 5.19, ""],
-["Кисело мляко Верея 400 г", "Храни", "Kaufland", 0.89, 0.65, ""],
-["Кафе на зърна Lavazza 1 кг", "Храни", "Kaufland", 28.12, 17.99, ""],
-["Бира Heineken 0,5 л", "Алкохол", "Billa", 1.35, 0.89, ""],
-["Уиски Bushmills Black Bush 0,7 л", "Алкохол", "Billa", 24.48, 16.99, ""],
-["Пенливо вино Mont Royal 0,75 л", "Алкохол", "Billa", 3.88, 2.49, ""],
-["Свинско контрафиле 1 кг", "Храни", "Billa", 8.65, 3.49, ""],
-["Френско масло Monarch 2 x 250 г", "Храни", "Billa", 9.18, 4.18, ""],
-["Портокали 1 кг", "Храни", "Billa", 1.29, 0.59, ""],
-["Баница Вита 460 г", "Храни", "Billa", 3.79, 1.69, ""],
-["Кашкавал Маджаров 800 г", "Храни", "Billa", 15.33, 9.99, ""],
-["Ориз Krina 1 кг", "Храни", "Billa", 2.55, 1.49, "https://broshuri.net/uploads/products/217/728-eakl3y.webp"],
-["Прясно мляко Olympus 1 л", "Храни", "Billa", 1.84, 1.29, ""],
-["Тиква Матилда 1 кг", "Храни", "Billa", 0.79, 0.35, ""],
-["Авокадо Hass 1 бр.", "Храни", "Kaufland", 1.49, 1.09, "https://broshuri.net/uploads/products/227/790-rw2bff.webp"],
-["Портокали 1 кг (Kaufland Card XTRA)", "Храни", "Kaufland", 1.95, 0.95, "https://broshuri.net/uploads/products/227/792-3qafqx.webp"],
-["Бяло грозде 500 г", "Храни", "Kaufland", 3.15, 2.29, "https://broshuri.net/uploads/products/227/794-cbdh2z.webp"],
-["Круши Конференс 1 кг", "Храни", "Kaufland", 2.55, 1.89, "https://broshuri.net/uploads/products/227/795-s2oq8b.webp"],
-["Ябълки Златна превъзходна 1 кг", "Храни", "Kaufland", 1.35, 0.85, "https://broshuri.net/uploads/products/227/796-7wbnyx.webp"],
-["Фъстъци с черупка 1 кг", "Храни", "Kaufland", 5.62, 3.92, "https://broshuri.net/uploads/products/227/797-ljtqm7.webp"],
-["Луканка Орехите 1 кг", "Храни", "Kaufland", 26.19, 16.99, "https://broshuri.net/uploads/products/227/798-txtjhy.webp"],
-["Черни маслини Услу 1 кг", "Храни", "Billa", 6.64, 3.99, "https://broshuri.net/uploads/products/217/727-smya8a.webp"],
-["Маслиново масло Costa D'Oro 750 мл", "Храни", "Billa", 8.69, 6.49, "https://broshuri.net/uploads/products/217/729-vnjirl.webp"]
-]}
+{
+"updated": "28.12.2026",
+"dates": {
+"Lidl": "28.12–03.01",
+"Kaufland": "28.12–03.01",
+"Billa": "23.12–31.12"
+},
+"items": [
+[
+"Суджук Порция Свежест",
+"Храни",
+"Lidl",
+99.0,
+4.99,
+"https://broshuri.net/uploads/products/226/749-rdkclz.webp"
+],
+[
+"Кюфтета или кебапчета XXL Порция Свежест",
+"Храни",
+"Lidl",
+11.0,
+5.11,
+"https://broshuri.net/uploads/products/226/750-lbftab.webp"
+],
+[
+"Комплект за пача XXL Порция Свежест",
+"Храни",
+"Lidl",
+81.0,
+2.81,
+"https://broshuri.net/uploads/products/226/751-yivyxe.webp"
+],
+[
+"Шкембе и език Порция Свежест",
+"Храни",
+"Lidl",
+11.0,
+5.11,
+"https://broshuri.net/uploads/products/226/752-6qkycx.webp"
+],
+[
+"Панирани пилешки шницели Amadori",
+"Храни",
+"Lidl",
+99.0,
+1.99,
+"https://broshuri.net/uploads/products/226/753-5qcd1t.webp"
+],
+[
+"Пуешко месо за готвене Делиа",
+"Храни",
+"Lidl",
+55.0,
+2.55,
+"https://broshuri.net/uploads/products/226/754-w4blmq.webp"
+],
+[
+"Газирана напитка Coca-Cola 8 x 330 мл",
+"Храни",
+"Lidl",
+59.0,
+4.59,
+"https://broshuri.net/uploads/products/226/755-chhbon.webp"
+],
+[
+"Кетчуп Heinz",
+"Храни",
+"Lidl",
+99.0,
+2.99,
+"https://broshuri.net/uploads/products/226/756-b1sagy.webp"
+],
+[
+"Течен препарат за пране Ariel",
+"Храни",
+"Lidl",
+65.0,
+23.65,
+"https://broshuri.net/uploads/products/226/757-enyqsx.webp"
+],
+[
+"Авокадо Hass",
+"Храни",
+"Kaufland",
+9.0,
+1.09,
+"https://broshuri.net/uploads/products/227/790-rw2bff.webp"
+],
+[
+"Лимони",
+"Храни",
+"Kaufland",
+99.0,
+0.99,
+"https://broshuri.net/uploads/products/227/791-imiz8u.webp"
+],
+[
+"Портокали",
+"Храни",
+"Kaufland",
+95.0,
+0.95,
+"https://broshuri.net/uploads/products/227/792-3qafqx.webp"
+],
+[
+"Киви Голд",
+"Храни",
+"Kaufland",
+99.0,
+0.99,
+"https://broshuri.net/uploads/products/227/793-nbtwzr.webp"
+],
+[
+"Бяло грозде без семки",
+"Храни",
+"Kaufland",
+29.0,
+2.29,
+"https://broshuri.net/uploads/products/227/794-cbdh2z.webp"
+],
+[
+"Круши Конференс",
+"Храни",
+"Kaufland",
+89.0,
+1.89,
+"https://broshuri.net/uploads/products/227/795-s2oq8b.webp"
+],
+[
+"Ябълки Златна превъзходна",
+"Храни",
+"Kaufland",
+85.0,
+0.85,
+"https://broshuri.net/uploads/products/227/796-7wbnyx.webp"
+],
+[
+"Фъстъци с черупка печени",
+"Храни",
+"Kaufland",
+92.0,
+3.92,
+"https://broshuri.net/uploads/products/227/797-ljtqm7.webp"
+],
+[
+"Луканка Орехите различни видове",
+"Храни",
+"Kaufland",
+99.0,
+16.99,
+"https://broshuri.net/uploads/products/227/798-txtjhy.webp"
+],
+[
+"Черни маслини Услу 201-260",
+"Храни",
+"Billa",
+99.0,
+3.99,
+"https://broshuri.net/uploads/products/217/727-smya8a.webp"
+],
+[
+"Ориз Български Krina",
+"Храни",
+"Billa",
+49.0,
+1.49,
+"https://broshuri.net/uploads/products/217/728-eakl3y.webp"
+],
+[
+"Необработено маслиново масло Costa D'Oro",
+"Храни",
+"Billa",
+49.0,
+6.49,
+"https://broshuri.net/uploads/products/217/729-vnjirl.webp"
+]
+]
+}
