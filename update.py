@@ -51,6 +51,16 @@ def main():
             print(store,"брошури:",len(found),"оферти:",len(items)-n)
             if len(items)==n: open(f"debug-{slug}.html","w").write(page)
         except Exception as e: print(store,"ГРЕШКА:",e)
+    found_auto=len(items)
+    try: open("debug-oferti.html","w").write(get(BASE+"/oferti"))
+    except Exception as e: print("oferti ГРЕШКА:",e)
+    try:
+        have={(x[2],x[0]) for x in items}|{(x[2],x[5]) for x in items if x[5]}
+        for *p,until in json.load(open("manual.json")):
+            if today.isoformat()<=until and (p[2],p[0]) not in have and (p[2],p[5]) not in have:
+                items.append(p)
+    except FileNotFoundError: pass
+    print("Автоматични:",found_auto,"ръчни:",len(items)-found_auto)
     if not items: sys.exit("Няма намерени оферти – offers.json не е променен.")
     json.dump({"updated":today.strftime("%d.%m.%Y"),"dates":dates,"items":items},open("offers.json","w"),ensure_ascii=False,indent=0)
 
