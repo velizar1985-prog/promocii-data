@@ -2,7 +2,7 @@ import re, json, sys, time, datetime as dt, urllib.request, urllib.robotparser
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 BASE="https://broshuri.net"; UA="promocii-personal/1.0"
-STORES={"lidl":"Lidl","kaufland":"Kaufland","billa":"Billa","fantastiko":"Фантастико","tmarket":"T Market","metro":"METRO"}
+STORES={"lidl":"Lidl","kaufland":"Kaufland","billa":"Billa"}
 ALC=re.compile(r"\b(бира|вино|уиски|водка|ракия|джин|ром|ликьор|мастика|узо|текила|коняк|бренди|вермут|шампанско)\b|гроздова|пенливо",re.I)
 EUR=re.compile(r"(\d+(?:[.,]\d{1,2})?)\s*€")
 rp=urllib.robotparser.RobotFileParser(BASE+"/robots.txt"); rp.read()
@@ -13,55 +13,53 @@ def get(url):
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA}),timeout=30) as r:
         return r.read().decode("utf-8","replace")
 
-def current(html,slug,today):
-    out={}
-    for a in BeautifulSoup(html,"html.parser").find_all("a",href=True):
-        m=re.search(r"/%s/broshura-(\d\d)-(\d\d)-(\d\d)-(\d\d)(?:-(\d{4}))?/?$"%slug,a["href"])
-        if not m: continue
-        d1,m1,d2,m2,y=m.groups(); y=int(y or today.year)
-        end=dt.date(y,int(m2),int(d2)); start=dt.date(y-(int(m1)>int(m2)),int(m1),int(d1))
-        if start<=today<=end: out[urljoin(BASE,a["href"])]=f"{d1}.{m1}–{d2}.{m2}"
-    return out
-
-def products(html,store):
+def products(html,store,today):
     res=[]
-    for img in BeautifulSoup(html,"html.parser").find_all("img"):
-        src=img.get("data-src") or img.get("src") or ""
-        if "/uploads/products/" not in src: continue
-        card=img.parent
-        while card and not EUR.search(card.get_text(" ")): card=card.parent
-        if not card or len([i for i in card.find_all("img") if "/uploads/products/" in str(i)])>1: continue
-        prices=sorted({float(p.replace(",",".")) for p in EUR.findall(card.get_text(" "))})
-        name=(img.get("alt") or "").strip()
-        if len(prices)<2 or not name: continue
-        res.append([name,"Алкохол" if ALC.search(name) else "Храни",store,prices[-1],prices[0],urljoin(BASE,src)])
+    for c in BeautifulSoup(html,"html.parser").select("article.p-card"):
+        name=c.select_one(".p-card__name"); new=c.select_one(".price .sr-only")
+        old=c.select_one(".p-card__old"); img=c.select_one("img.p-card__img")
+        if not (name and new and old): continue
+        n=EUR.search(new.get_text()); o=EUR.search(old.get_text())
+        if not (n and o): continue
+        n,o=(float(x[1].replace(",",".")) for x in (n,o))
+        if not 0<n<o: continue
+        unit=c.select_one(".p-card__unit"); text=unit.get_text(" ",strip=True) if unit else ""
+        m=re.search(r"От (\d\d)\.(\d\d)\. до (\d\d)\.(\d\d)",text)
+        period=""
+        if m:
+            d1,m1,d2,m2=m.groups()
+            y=today.year+(int(m2)<today.month-6)-(int(m2)>today.month+6)
+            if dt.date(y,int(m2),int(d2))<today: continue
+            period=f" (от {d1}.{m1} до {d2}.{m2})"
+        size=text.split("От ")[0].strip()
+        title=name.get_text(strip=True)+(f", {size}" if size else "")+period
+        res.append([title,"Алкохол" if ALC.search(title) else "Храни",store,o,n,urljoin(BASE,img["src"]) if img else ""])
     return res
 
 def main():
     today=dt.datetime.now(dt.timezone(dt.timedelta(hours=2))).date()
-    items,dates,seen=[],{},set()
+    items,seen=[],set()
     for slug,store in STORES.items():
+        n=len(items); page=""
         try:
-            page=get(f"{BASE}/{slug}")
-            found=current(page,slug,today); n=len(items)
-            for url,period in found.items():
-                for p in products(get(url),store):
-                    if (p[0],store) not in seen:
-                        seen.add((p[0],store)); items.append(p); dates.setdefault(store,period)
-            print(store,"брошури:",len(found),"оферти:",len(items)-n)
-            if len(items)==n: open(f"debug-{slug}.html","w").write(page)
+            for num in range(1,16):
+                page=get(f"{BASE}/oferti?store={slug}"+(f"&page={num}" if num>1 else ""))
+                new=[p for p in products(page,store,today) if (store,p[0],p[5]) not in seen]
+                if not new: break
+                for p in new: seen.add((store,p[0],p[5])); items.append(p)
         except Exception as e: print(store,"ГРЕШКА:",e)
+        print(store,"оферти:",len(items)-n)
+        if len(items)==n: open(f"debug-{slug}.html","w").write(page)
     found_auto=len(items)
-    try: open("debug-oferti.html","w").write(get(BASE+"/oferti"))
-    except Exception as e: print("oferti ГРЕШКА:",e)
     try:
-        have={(x[2],x[0]) for x in items}|{(x[2],x[5]) for x in items if x[5]}
+        have={(x[2],x[5]) for x in items if x[5]}
         for *p,until in json.load(open("manual.json")):
-            if today.isoformat()<=until and (p[2],p[0]) not in have and (p[2],p[5]) not in have:
+            if today.isoformat()<=until and (p[2],p[5]) not in have and not any(x[2]==p[2] and x[0].startswith(p[0].split(" (")[0]) for x in items):
                 items.append(p)
     except FileNotFoundError: pass
     print("Автоматични:",found_auto,"ръчни:",len(items)-found_auto)
     if not items: sys.exit("Няма намерени оферти – offers.json не е променен.")
+    dates={s:"актуална оферта" for s in STORES.values()}
     json.dump({"updated":today.strftime("%d.%m.%Y"),"dates":dates,"items":items},open("offers.json","w"),ensure_ascii=False,indent=0)
 
 if __name__=="__main__": main()
